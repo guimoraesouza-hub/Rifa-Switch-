@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rifa Switch Desbloqueado Animal Crossing • 00 a 100</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    body { background-color: #09090b; color: #f4f4f5; font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    .card-dark { background-color: #121216; border: 1px solid #27272a; }
+    .card-red-border { background-color: #121216; border: 1.5px solid #dc2626; }
+  </style>
+</head>
+<body class="min-h-screen pb-28">
+
+  <header class="border-b border-zinc-800/80 bg-[#09090b]/95 backdrop-blur sticky top-0 z-30">
+    <div class="max-w-xl mx-auto px-4 py-3 space-y-2.5">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center shrink-0 shadow-lg shadow-red-600/20">
+          <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 3H7a4 4 0 0 0-4 4v10a4 4 0 0 0 4 4h3V3zm-3.5 6.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM17 3h-3v18h3a4 4 0 0 0 4-4V7a4 4 0 0 0-4-4zm-.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-black text-base tracking-tight text-white">
+              <span class="text-red-500">SWITCH</span> ANIMAL CROSSING
+            </h1>
+            <span id="badgeTotalCotas" class="px-2 py-0.5 text-[10px] font-extrabold bg-red-600 text-white rounded-full">
+              101 COTAS
+            </span>
+          </div>
+          <p class="text-xs text-zinc-400 truncate">
+            <span id="headerOrganizador">Seu Nome / Grupo</span> • <span id="headerPreco" class="text-red-400 font-semibold">R$ 30,00 por cota</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btnPlanilha" class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-xs font-semibold flex items-center gap-1.5 text-emerald-400">
+          <span>📄</span><span class="text-zinc-200">Planilha</span>
+        </button>
+        <a id="btnWhatsHeader" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-xs font-semibold text-emerald-400">
+          💬 WhatsApp
+        </a>
+        <button id="btnAreaAdmin" class="flex-1 py-1.5 px-3 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold tracking-wide uppercase">
+          👤 Área do Organizador
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-xl mx-auto px-4 pt-4 space-y-5">
+
+    <section id="cardPrivacidade" class="card-dark rounded-2xl p-4 relative">
+      <button onclick="document.getElementById('cardPrivacidade').remove()" class="absolute top-3 right-3 text-zinc-500 hover:text-white text-lg leading-none">&times;</button>
+      <div class="flex items-start gap-3 pr-5">
+        <div class="w-9 h-9 rounded-xl bg-red-600/15 border border-red-600/30 flex items-center justify-center shrink-0 text-red-500">
+          🛡️
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h2 class="text-xs font-extrabold uppercase tracking-wide text-white">Privacidade Garantida • Grupo & Live</h2>
+            <span class="px-2 py-0.5 text-[10px] font-bold bg-red-600 text-white rounded-full">PROTEGIDO</span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">
+            Para transparência do grupo, esta página exibe somente o <strong class="text-zinc-200">nome do participante</strong> associado a cada cota. Telefones e comprovantes de Pix são protegidos pelo Firebase e acessíveis unicamente pelo organizador.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-red-border rounded-3xl p-4 space-y-4">
+      <div class="relative rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-950">
+        <img
+          id="imgPoster"
+          alt="Pôster Oficial Switch Animal Crossing"
+          class="w-full h-72 object-cover"
+          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?auto=format&fit=crop&w=900&q=80';"
+        />
+        <button id="btnAmpliarPoster" class="absolute bottom-3 inset-x-4 bg-black/80 backdrop-blur border border-red-600/60 rounded-xl p-2.5 text-left hover:bg-black transition">
+          <span class="text-xs font-bold text-red-400 block">🏆 Pôster Oficial</span>
+          <span class="text-xs text-zinc-200 flex items-center gap-1.5 mt-0.5">👁️ Ampliar Pôster</span>
+        </button>
+      </div>
+
+      <div class="space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-extrabold uppercase">
+          Switch 1 Desbloqueado • Animal Crossing
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <span id="pillCanal" class="px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs text-zinc-300">▶️ Seu Nome / Grupo</span>
+          <span id="pillPreco" class="px-3 py-1 rounded-full bg-red-950/60 border border-red-700/50 text-xs text-red-300 font-semibold">R$ 30,00 por Cota</span>
+        </div>
+
+        <h2 class="text-2xl font-black leading-tight text-white">
+          CONCORRA A UM <span class="text-red-500">SWITCH DESBLOQUEADO</span> ANIMAL CROSSING
+        </h2>
+        <p class="text-xs text-zinc-400">
+          Nintendo Switch 1 Edição Especial Animal Crossing desbloqueado, pronto para jogar! O próximo pode ser você!
+        </p>
+
+        <a href="#secaoGrade" class="block w-full py-3 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-red-500 text-center text-xs font-bold text-white">
+          🎫 Ver números disponíveis
+        </a>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="rounded-2xl bg-gradient-to-br from-red-600 to-red-700 p-3.5 text-white">
+            <span class="text-[10px] font-bold uppercase opacity-90 block">Valor por Cota</span>
+            <span id="heroValorCota" class="text-2xl font-black block mt-1">R$ 30,00</span>
+            <span class="text-[11px] opacity-85">por número</span>
+          </div>
+          <div class="rounded-2xl bg-zinc-900 border border-zinc-800 p-3.5">
+            <span class="text-[10px] font-bold uppercase text-yellow-400 block">Total de Números</span>
+            <span id="heroTotalCotas" class="text-2xl font-black text-white block mt-1">101 Cotas</span>
+            <span id="heroFaixa" class="text-[11px] text-zinc-400">Números de 00 até 100</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-red-border rounded-3xl p-4 space-y-4">
+      <div>
+        <div class="flex justify-between items-center text-xs mb-2">
+          <span class="font-bold text-zinc-200">Progresso das Vendas:</span>
+          <span id="textoProgresso" class="font-mono text-zinc-300">0 de 101 cotas vendidas (0%)</span>
+        </div>
+        <div class="w-full h-3.5 bg-zinc-900 rounded-full border border-zinc-800 overflow-hidden p-0.5">
+          <div id="barraProgresso" class="h-full bg-gradient-to-r from-red-600 to-red-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <a href="#secaoGrade" class="block w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-center text-white font-black text-sm tracking-wide shadow-lg shadow-red-600/20">
+          🛍️ ESCOLHER E COMPRAR COTA<br/>
+          <span id="btnComprarSub" class="text-[11px] font-semibold opacity-90">R$ 30,00 POR COTA</span>
+        </a>
+
+        <a id="btnWhatsMain" target="_blank" rel="noopener noreferrer" class="block w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-center text-zinc-950 font-black text-sm">
+          💬 CHAMAR NO WHATSAPP<br/>
+          <span id="whatsNumeroDisplay" class="text-[11px] font-bold"></span>
+        </a>
+      </div>
+
+      <div class="rounded-2xl bg-zinc-950 border border-red-900/60 p-4 space-y-2">
+        <h3 class="text-xs font-extrabold text-white flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-red-500"></span> Como Comprar e Garantir seu Número:
+        </h3>
+        <ol class="text-xs text-zinc-300 space-y-1.5 list-decimal list-inside leading-relaxed">
+          <li>Escolha os números na grade de <strong class="text-white">00 a 100</strong> abaixo e clique em <strong class="text-white">Reservar Agora</strong>.</li>
+          <li>Escaneie o <strong class="text-red-400">QR Code Pix</strong> (ou use o Pix Copia e Cola / Chave abaixo) — <span id="comoComprarValor">R$ 30,00</span> por cota.</li>
+          <li>Clique em <strong class="text-emerald-400">"Enviar Comprovante no WhatsApp"</strong> para confirmar com o organizador.</li>
+          <li>Seu nome será confirmado e o número aparecerá como <strong class="text-red-400">Vendido</strong> na grade!</li>
+        </ol>
+      </div>
+
+      <div class="rounded-2xl bg-zinc-950 border border-zinc-800 p-4 space-y-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-red-600/15 border border-red-600/30 flex items-center justify-center text-red-400 shrink-0">
+            💳
+          </div>
+          <div class="min-w-0 flex-1">
+            <span class="text-[10px] font-bold uppercase text-zinc-400 block">Chave Pix Direta (Celular):</span>
+            <p id="pixTexto" class="text-sm font-bold text-white underline truncate"></p>
+            <p class="text-[11px] text-zinc-400">Favorecido: <span id="pixFavorecido"></span></p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center pt-1 pb-1">
+          <div id="qrPixHome" class="bg-white p-3 rounded-2xl shadow-md"></div>
+          <span class="text-[10px] text-zinc-400 mt-2">Escaneie com o app do seu banco (ou escolha as cotas abaixo para gerar o QR com o valor exato)</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnCopiarPix" class="py-2.5 rounded-xl bg-zinc-900 border border-zinc-700 hover:border-zinc-500 text-xs font-bold text-white">
+            📋 Copiar Chave
+          </button>
+          <button id="btnCopiarCopiaColaHome" class="py-2.5 rounded-xl bg-red-600/20 border border-red-600/50 hover:bg-red-600/30 text-xs font-bold text-red-300">
+            📲 Pix Copia e Cola
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <div class="card-dark rounded-2xl p-3.5 text-center">
+          <span class="text-xs text-emerald-400 font-semibold block">🟢 Disponíveis</span>
+          <span id="statDisponiveis" class="text-3xl font-black text-white block my-1">0</span>
+          <span class="text-[11px] text-zinc-400">Prontos para compra</span>
+        </div>
+        <div class="rounded-2xl bg-red-950/30 border border-red-600/70 p-3.5 text-center">
+          <span class="text-xs text-red-400 font-semibold block">✅ Vendidos</span>
+          <span id="statVendidos" class="text-3xl font-black text-white block my-1">0</span>
+          <span class="text-[11px] text-zinc-300">Confirmados</span>
+        </div>
+        <div class="card-dark rounded-2xl p-3.5 text-center">
+          <span class="text-xs text-yellow-400 font-semibold block">🎫 Valor por Cota</span>
+          <span id="statValor" class="text-2xl font-black text-yellow-400 block my-1.5">R$ 30</span>
+          <span class="text-[11px] text-zinc-400">por número</span>
+        </div>
+        <div class="card-dark rounded-2xl p-3.5 text-center">
+          <span class="text-xs text-zinc-300 font-semibold block">🏆 Total Cotas</span>
+          <span id="statTotal" class="text-3xl font-black text-white block my-1">101</span>
+          <span class="text-[11px] text-zinc-400">00 até 100</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-sm font-black uppercase tracking-wide flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Regras e Funcionamento da Rifa
+      </h2>
+
+      <div class="card-dark rounded-2xl p-4 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-red-600/15 border border-red-600/30 flex items-center justify-center shrink-0">🎯</div>
+        <div>
+          <h3 class="text-xs font-extrabold uppercase text-white">Quantos Números?</h3>
+          <p class="text-xs text-zinc-400 mt-1">Serão <strong class="text-white">101 números</strong> no total, de <strong class="text-white">00 a 100</strong>, por <strong id="regraValor" class="text-red-400">R$ 30,00 por cota</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card-dark rounded-2xl p-4 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-yellow-500/15 border border-yellow-500/30 flex items-center justify-center shrink-0">📅</div>
+        <div>
+          <h3 class="text-xs font-extrabold uppercase text-white">Quando Será o Sorteio?</h3>
+          <p class="text-xs text-zinc-400 mt-1">Será sorteado <strong class="text-yellow-400">quando todos os números forem vendidos</strong>.</p>
+        </div>
+      </div>
+
+      <div class="card-dark rounded-2xl p-4 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-red-600/15 border border-red-600/30 flex items-center justify-center shrink-0">📹</div>
+        <div>
+          <h3 class="text-xs font-extrabold uppercase text-white">Como Será o Sorteio?</h3>
+          <p class="text-xs text-zinc-400 mt-1">O número será sorteado ao vivo no site <strong class="text-white underline">sorteador.com.br</strong> entre 00 e 100 com total transparência.</p>
+        </div>
+      </div>
+
+      <div class="card-dark rounded-2xl p-4 flex items-start gap-3">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">🚚</div>
+        <div>
+          <h3 class="text-xs font-extrabold uppercase text-white">Entrega do Prêmio</h3>
+          <p class="text-xs text-zinc-400 mt-1">O vencedor será chamado no WhatsApp para fornecer os dados e o Nintendo Switch Desbloqueado (Edição Animal Crossing) será enviado <strong class="text-emerald-400">SEM CUSTOS!</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card-dark rounded-3xl p-4 space-y-3">
+      <h2 class="text-sm font-black uppercase flex items-center gap-2">
+        <span class="text-red-500">🔍</span> Busca por Participante
+      </h2>
+      <p class="text-xs text-zinc-400">
+        Digite o nome do participante ou número da cota para conferir instantaneamente.
+      </p>
+
+      <div class="inline-block px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold">
+        <span id="totalAmigos" class="text-red-400">0</span> amigos participantes
+      </div>
+
+      <input id="inputBusca" type="text" placeholder="🔍 Ex: João Silva, Maria, ou 07"
+        class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-white focus:outline-none focus:border-red-500" />
+
+      <div id="resultadoBuscaBox" class="hidden rounded-xl bg-zinc-950 border border-zinc-800 p-3 text-xs space-y-1"></div>
+
+      <div>
+        <span class="text-[10px] font-bold uppercase text-zinc-400 block mb-2">Participantes Cadastrados (clique para conferir):</span>
+        <div id="listaParticipantes" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto pr-1">
+          <p class="text-xs text-zinc-500">Nenhum participante confirmado ainda.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="secaoGrade" class="space-y-3 scroll-mt-28">
+      <div>
+        <h2 class="text-sm font-black uppercase flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-red-600"></span> Grade de Números (00 a 100) • <span id="gradeValorLabel">R$ 30,00</span> por cota
+        </h2>
+        <p class="text-[11px] text-zinc-400">Sincronização em tempo real</p>
+      </div>
+
+      <div class="card-dark rounded-2xl p-3 space-y-2.5">
+        <div class="grid grid-cols-3 gap-2">
+          <button data-status="todos" class="tab-status py-2 rounded-xl text-[11px] font-extrabold bg-white text-zinc-950">
+            TODOS (<span id="tabTodosCount">0</span>)
+          </button>
+          <button data-status="disponivel" class="tab-status py-2 rounded-xl text-[11px] font-extrabold bg-zinc-900 text-emerald-400 border border-zinc-800">
+            LIVRES (<span id="tabLivresCount">0</span>)
+          </button>
+          <button data-status="vendido" class="tab-status py-2 rounded-xl text-[11px] font-extrabold bg-zinc-900 text-red-400 border border-zinc-800">
+            VENDIDOS (<span id="tabVendidosCount">0</span>)
+          </button>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto pb-0.5">
+          <button data-faixa="all" class="tab-faixa px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-red-600 text-white shrink-0">00-100</button>
+          <button data-faixa="0-50" class="tab-faixa px-3.5 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 shrink-0">00 a 50</button>
+          <button data-faixa="51-100" class="tab-faixa px-3.5 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 shrink-0">51 a 100</button>
+        </div>
+      </div>
+
+      <div id="gridNumeros" class="grid grid-cols-3 gap-2.5">
+        <p class="col-span-3 text-center text-xs text-zinc-400 py-10">Conectando ao Firebase...</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="barraReserva" class="hidden fixed bottom-0 inset-x-0 bg-zinc-950/95 backdrop-blur border-t border-red-600/50 p-3.5 z-40">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-[11px] text-zinc-400 truncate">
+          Selecionados: <strong id="barraLista" class="text-white"></strong>
+        </p>
+        <p id="barraTotal" class="text-base font-black text-emerald-400">R$ 0,00</p>
+      </div>
+      <div class="flex gap-2 shrink-0">
+        <button id="btnLimparSel" class="px-3 py-2 rounded-xl bg-zinc-800 text-xs font-bold text-zinc-200">Limpar</button>
+        <button id="btnAbrirReserva" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-xs font-black text-white">Reservar Agora</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalReserva" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="card-red-border rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <h3 id="modalReservaTitulo" class="text-base font-black text-white">Garantir Números</h3>
+        <button onclick="document.getElementById('modalReserva').classList.add('hidden')" class="text-zinc-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <form id="formReserva" class="space-y-3">
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Seu Nome Completo (aparecerá na grade)</label>
+          <input id="resNome" type="text" required placeholder="Ex: João Silva" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-red-500 focus:outline-none" />
+        </div>
+        <div>
+          <label class="text-xs text-zinc-400 block mb-1">Seu WhatsApp (com DDD)</label>
+          <input id="resWhats" type="tel" required placeholder="Ex: 19999999999" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white focus:border-red-500 focus:outline-none" />
+        </div>
+        <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 text-xs space-y-1">
+          <p class="text-zinc-400">Números: <strong id="resResumoNums" class="text-white"></strong></p>
+          <p class="text-zinc-400">Valor total: <strong id="resResumoValor" class="text-emerald-400"></strong></p>
+        </div>
+        <button id="btnConfirmarReserva" type="submit" class="w-full py-3 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-sm">
+          Confirmar Reserva e Gerar QR Code Pix
+        </button>
+      </form>
+
+      <div id="etapaPixModal" class="hidden space-y-3 text-center">
+        <p class="text-sm font-bold text-emerald-400">✅ Números reservados! Escaneie ou copie o Pix:</p>
+        <p id="modalPixValorLabel" class="text-xl font-black text-white"></p>
+
+        <div class="flex justify-center">
+          <div id="qrPixModal" class="bg-white p-3 rounded-2xl"></div>
+        </div>
+
+        <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 text-left space-y-2">
+          <span class="text-[11px] text-zinc-400 block">Pix Copia e Cola (ou Chave: <span id="modalChaveSimples"></span>):</span>
+          <p id="modalPixCopiaCola" class="text-[10px] font-mono text-zinc-300 break-all line-clamp-2"></p>
+          <button id="btnCopiarPixModal" class="w-full py-2.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-white">📋 Copiar Pix Copia e Cola</button>
+        </div>
+
+        <a id="linkWhatsComprovante" target="_blank" rel="noopener noreferrer" class="block w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-black text-sm">
+          💬 Enviar Comprovante no WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalPlanilha" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="card-dark rounded-3xl max-w-lg w-full p-5 space-y-3 max-h-[85vh] flex flex-col">
+      <div class="flex justify-between items-center">
+        <h3 class="text-base font-black text-white">📄 Planilha de Participantes</h3>
+        <button onclick="document.getElementById('modalPlanilha').classList.add('hidden')" class="text-zinc-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div id="conteudoPlanilha" class="overflow-y-auto space-y-2 text-xs flex-1 pr-1"></div>
+    </div>
+  </div>
+
+  <div id="modalPoster" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" onclick="this.classList.add('hidden')">
+    <img id="imgPosterZoom" alt="Pôster Ampliado" class="max-h-[90vh] max-w-full rounded-2xl border border-zinc-800" />
+  </div>
+
+  <div id="modalAdmin" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="card-red-border rounded-3xl max-w-md w-full p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center">
+        <h3 class="text-base font-black text-white">👤 Área do Organizador</h3>
+        <button onclick="document.getElementById('modalAdmin').classList.add('hidden')" class="text-zinc-400 hover:text-white text-xl">&times;</button>
+      </div>
+
+      <form id="formLoginAdmin" class="space-y-3">
+        <p class="text-xs text-zinc-400">Entre com o e-mail e senha criados no Firebase Authentication.</p>
+        <input id="adminEmail" type="email" required placeholder="E-mail do organizador" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white" />
+        <input id="adminSenha" type="password" required placeholder="Senha" class="w-full px-3 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-sm">Entrar</button>
+      </form>
+
+      <div id="painelAdminLogado" class="hidden space-y-4">
+        <div class="flex justify-between items-center bg-zinc-950 p-2.5 rounded-xl border border-zinc-800 text-xs">
+          <span id="adminLogadoEmail" class="text-emerald-400 truncate"></span>
+          <button id="btnSairAdmin" class="text-red-400 font-bold shrink-0 ml-2">Sair</button>
+        </div>
+
+        <div class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 space-y-2">
+          <p class="text-xs font-bold text-white">⚙️ Setup Inicial do Banco</p>
+          <button id="btnGerarBanco" class="w-full py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-black">
+            Gerar Números (00 a 100) no Firestore
+          </button>
+        </div>
+
+        <form id="formEditarCota" class="rounded-xl bg-zinc-950 border border-zinc-800 p-3 space-y-2.5">
+          <p class="text-xs font-bold text-white">✏️ Atualizar Número Manualmente</p>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="editNumero" type="text" required placeholder="Ex: 07 ou 100" class="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white" />
+            <select id="editStatus" class="px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white">
+              <option value="vendido">Vendido (Pago)</option>
+              <option value="reservado">Reservado</option>
+              <option value="disponivel">Disponível (Livre)</option>
+            </select>
+          </div>
+          <input id="editNome" type="text" placeholder="Nome do participante (vazio se livre)" class="w-full px-3 py-2 rounded-lg bg-zinc-900 border border-zinc-700 text-xs text-white" />
+          <button type="submit" class="w-full py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-black">
+            Salvar Alteração
+          </button>
+        </form>
+
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-white">🕒 Reservas Pendentes (Site):</p>
+          <div id="listaPedidosAdmin" class="space-y-2 max-h-48 overflow-y-auto text-xs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getFirestore, collection, doc, onSnapshot, updateDoc,
+      runTransaction, serverTimestamp, writeBatch, query, orderBy
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+    import {
+      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "SUA_API_KEY",
+      authDomain: "SEU_PROJETO.firebaseapp.com",
+      projectId: "SEU_PROJETO",
+      storageBucket: "SEU_PROJETO.firebasestorage.app",
+      messagingSenderId: "SEU_SENDER_ID",
+      appId: "SEU_APP_ID"
+    };
+
+    const CONFIG_RIFA = {
+      organizador: "Seu Nome / Grupo",
+      precoCota: 30.00,
+      inicioNumero: 0,
+      fimNumero: 100,
+      chavePixExibicao: "19981605276",
+      chavePixPayload: "+5519981605276",
+      favorecidoPix: "Seu Nome Completo",
+      cidadePix: "CAMPINAS",
+      whatsappNumero: "5519981605276",
+      whatsappTexto: "(19) 98160-5276",
+      posterUrl: "./poster.jpg"
+    };
+
+    function tlv(id, valor) {
+      return `${id}${String(valor.length).padStart(2, "0")}${valor}`;
+    }
+
+    function crc16CCITT(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) !== 0 ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function limparTextoPix(str, max) {
+      return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9 ]/g, "").trim().slice(0, max) || "PIX";
+    }
+
+    function gerarPayloadPix({ valor = null, txid = "RIFASWITCH" } = {}) {
+      const mai = tlv("26", tlv("00", "br.gov.bcb.pix") + tlv("01", CONFIG_RIFA.chavePixPayload));
+      const txidLimpo = txid.replace(/[^a-zA-Z0-9]/g, "").slice(0, 25) || "***";
+      let payload = tlv("00", "01") + mai + tlv("52", "0000") + tlv("53", "986");
+      if (valor && Number(valor) > 0) payload += tlv("54", Number(valor).toFixed(2));
+      payload += tlv("58", "BR") + tlv("59", limparTextoPix(CONFIG_RIFA.favorecidoPix, 25)) + tlv("60", limparTextoPix(CONFIG_RIFA.cidadePix, 15)) + tlv("62", tlv("05", txidLimpo)) + "6304";
+      return payload + crc16CCITT(payload);
+    }
+
+    function desenharQRCode(elementId, texto, tamanho = 180) {
+      const el = document.getElementById(elementId);
+      el.innerHTML = "";
+      new QRCode(el, {
+        text: texto,
+        width: tamanho,
+        height: tamanho,
+        colorDark: "#000000",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+
+    const totalEsperado = CONFIG_RIFA.fimNumero - CONFIG_RIFA.inicioNumero + 1;
+    const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    document.getElementById("headerOrganizador").textContent = CONFIG_RIFA.organizador;
+    document.getElementById("headerPreco").textContent = `${brl(CONFIG_RIFA.precoCota)} por cota`;
+    document.getElementById("pillCanal").textContent = `▶️ ${CONFIG_RIFA.organizador}`;
+    document.getElementById("pillPreco").textContent = `${brl(CONFIG_RIFA.precoCota)} por Cota`;
+    document.getElementById("heroValorCota").textContent = brl(CONFIG_RIFA.precoCota);
+    document.getElementById("heroTotalCotas").textContent = `${totalEsperado} Cotas`;
+    document.getElementById("badgeTotalCotas").textContent = `${totalEsperado} COTAS`;
+    document.getElementById("btnComprarSub").textContent = `${brl(CONFIG_RIFA.precoCota)} POR COTA`;
+    document.getElementById("comoComprarValor").textContent = brl(CONFIG_RIFA.precoCota);
+    document.getElementById("regraValor").textContent = `${brl(CONFIG_RIFA.precoCota)} por cota`;
+    document.getElementById("gradeValorLabel").textContent = brl(CONFIG_RIFA.precoCota);
+    document.getElementById("statValor").textContent = Number.isInteger(CONFIG_RIFA.precoCota) ? `R$ ${CONFIG_RIFA.precoCota}` : brl(CONFIG_RIFA.precoCota);
+    document.getElementById("statTotal").textContent = totalEsperado;
+    document.getElementById("pixTexto").textContent = CONFIG_RIFA.chavePixExibicao;
+    document.getElementById("pixFavorecido").textContent = CONFIG_RIFA.favorecidoPix;
+    document.getElementById("whatsNumeroDisplay").textContent = CONFIG_RIFA.whatsappTexto;
+    document.getElementById("imgPoster").src = CONFIG_RIFA.posterUrl;
+    const whatsBase = `https://wa.me/${CONFIG_RIFA.whatsappNumero}`;
+    document.getElementById("btnWhatsHeader").href = whatsBase;
+    document.getElementById("btnWhatsMain").href = whatsBase;
+
+    const pixCopiaColaHome = gerarPayloadPix({ valor: null, txid: "RIFASWITCH" });
+    desenharQRCode("qrPixHome", pixCopiaColaHome, 160);
+
+    let todosNumeros = [];
+    let selecionados = new Set();
+    let filtroStatus = "todos";
+    let filtroFaixa = "all";
+    let ultimoCopiaColaModal = "";
+
+    onSnapshot(collection(db, "numeros"), (snap) => {
+      todosNumeros = snap.docs
+        .map((d) => d.data())
+        .sort((a, b) => Number(a.numero) - Number(b.numero));
+
+      todosNumeros.forEach((n) => {
+        if (n.status !== "disponivel") selecionados.delete(n.numero);
+      });
+
+      atualizarPainelEstatisticas();
+      atualizarParticipantes();
+      renderizarGrade();
+      atualizarBarraReserva();
+    });
+
+    function atualizarPainelEstatisticas() {
+      const total = todosNumeros.length || totalEsperado;
+      const livres = todosNumeros.filter((n) => n.status === "disponivel").length;
+      const vendidos = todosNumeros.filter((n) => n.status === "vendido").length;
+      const reservados = todosNumeros.filter((n) => n.status === "reservado").length;
+      const pct = total > 0 ? Math.round((vendidos / total) * 100) : 0;
+
+      document.getElementById("textoProgresso").textContent = `${vendidos} de ${total} cotas vendidas (${pct}%)`;
+      document.getElementById("barraProgresso").style.width = `${pct}%`;
+      document.getElementById("statDisponiveis").textContent = livres;
+      document.getElementById("statVendidos").textContent = vendidos;
+      document.getElementById("tabTodosCount").textContent = todosNumeros.length;
+      document.getElementById("tabLivresCount").textContent = livres;
+      document.getElementById("tabVendidosCount").textContent = vendidos + reservados;
+    }
+
+    function agruparParticipantes() {
+      const mapa = new Map();
+      todosNumeros.forEach((n) => {
+        if ((n.status === "vendido" || n.status === "reservado") && n.compradorNome) {
+          const nome = n.compradorNome.trim();
+          if (!mapa.has(nome)) mapa.set(nome, []);
+          mapa.get(nome).push(`${n.numero}${n.status === "reservado" ? " (res.)" : ""}`);
+        }
+      });
+      return Array.from(mapa.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+    }
+
+    function atualizarParticipantes() {
+      const lista = agruparParticipantes();
+      document.getElementById("totalAmigos").textContent = lista.length;
+      const container = document.getElementById("listaParticipantes");
+      container.innerHTML = "";
+
+      if (lista.length === 0) {
+        container.innerHTML = '<p class="text-xs text-zinc-500">Nenhum participante cadastrado ainda.</p>';
+        return;
+      }
+
+      lista.forEach(([nome, nums]) => {
+        const btn = document.createElement("button");
+        btn.className = "px-3 py-1.5 rounded-full bg-zinc-950 border border-zinc-800 hover:border-red-500 text-xs flex items-center gap-2";
+        const spanNome = document.createElement("span");
+        spanNome.className = "text-zinc-200 font-medium";
+        spanNome.textContent = `👤 ${nome}`;
+        const badge = document.createElement("span");
+        badge.className = "px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-black";
+        badge.textContent = nums.length;
+        btn.append(spanNome, badge);
+        btn.onclick = () => {
+          document.getElementById("inputBusca").value = nome;
+          executarBusca(nome);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function executarBusca(termo) {
+      const box = document.getElementById("resultadoBuscaBox");
+      const q = termo.trim().toLowerCase();
+      if (!q) { box.classList.add("hidden"); return; }
+
+      const encontrados = todosNumeros.filter((n) =>
+        n.numero.toLowerCase().includes(q) ||
+        (n.compradorNome && n.compradorNome.toLowerCase().includes(q))
+      );
+
+      box.classList.remove("hidden");
+      box.innerHTML = "";
+      if (encontrados.length === 0) {
+        box.textContent = "Nenhum número ou participante encontrado.";
+        return;
+      }
+
+      encontrados.slice(0, 15).forEach((item) => {
+        const p = document.createElement("p");
+        p.textContent = `Cota ${item.numero} • ${item.status.toUpperCase()} ${item.compradorNome ? `— ${item.compradorNome}` : ""}`;
+        box.appendChild(p);
+      });
+    }
+    document.getElementById("inputBusca").addEventListener("input", (e) => executarBusca(e.target.value));
+
+    function renderizarGrade() {
+      const grid = document.getElementById("gridNumeros");
+      grid.innerHTML = "";
+
+      if (todosNumeros.length === 0) {
+        grid.innerHTML = '<p class="col-span-3 text-center text-xs text-zinc-400 py-8">Nenhum número gerado ainda. Entre na <strong>Área do Organizador</strong> para gerar de 00 a 100.</p>';
+        return;
+      }
+
+      const filtrados = todosNumeros.filter((n) => {
+        const num = Number(n.numero);
+        if (filtroFaixa === "0-50" && (num < 0 || num > 50)) return false;
+        if (filtroFaixa === "51-100" && (num < 51 || num > 100)) return false;
+        if (filtroStatus === "disponivel" && n.status !== "disponivel") return false;
+        if (filtroStatus === "vendido" && n.status === "disponivel") return false;
+        return true;
+      });
+
+      filtrados.forEach((item) => {
+        const card = document.createElement("button");
+        const sel = selecionados.has(item.numero);
+
+        if (item.status === "vendido") {
+          card.className = "rounded-2xl bg-red-600 border border-red-500 p-2.5 text-left flex flex-col justify-between min-h-[104px] cursor-default";
+          card.disabled = true;
+        } else if (item.status === "reservado") {
+          card.className = "rounded-2xl bg-amber-600/25 border border-amber-500 p-2.5 text-left flex flex-col justify-between min-h-[104px] cursor-default";
+          card.disabled = true;
+        } else if (sel) {
+          card.className = "rounded-2xl bg-emerald-500/20 border-2 border-emerald-400 p-2.5 text-left flex flex-col justify-between min-h-[104px] scale-[1.02] transition";
+        } else {
+          card.className = "rounded-2xl bg-[#141418] border border-zinc-800 hover:border-emerald-400 p-2.5 text-left flex flex-col justify-between min-h-[104px] transition";
+        }
+
+        const topo = document.createElement("div");
+        topo.className = "flex justify-between items-start w-full";
+        const numEl = document.createElement("span");
+        numEl.className = "text-lg font-black text-white leading-none";
+        numEl.textContent = item.numero;
+        const iconEl = document.createElement("span");
+        iconEl.className = "text-xs opacity-90";
+        iconEl.textContent = item.status === "vendido" ? "✓" : item.status === "reservado" ? "⏳" : sel ? "●" : "○";
+        topo.append(numEl, iconEl);
+
+        const badge = document.createElement("span");
+        badge.className = item.status === "vendido"
+          ? "inline-block self-start px-1.5 py-0.5 rounded bg-black/25 text-[9px] font-black text-white my-1"
+          : item.status === "reservado"
+            ? "inline-block self-start px-1.5 py-0.5 rounded bg-amber-500/30 text-[9px] font-black text-amber-200 my-1"
+            : "inline-block self-start px-1.5 py-0.5 rounded bg-emerald-500/15 text-[9px] font-black text-emerald-400 my-1";
+        badge.textContent = item.status === "vendido" ? "VENDIDO" : item.status === "reservado" ? "RESERVADO" : sel ? "ESCOLHIDO" : "LIVRE";
+
+        const nomeEl = document.createElement("span");
+        nomeEl.className = "text-[10px] leading-tight line-clamp-2 w-full " + (item.status === "vendido" ? "text-white/95 font-medium" : "text-zinc-400");
+        nomeEl.textContent = item.compradorNome ? `👤 ${item.compradorNome}` : "Toque para escolher";
+
+        card.append(topo, badge, nomeEl);
+
+        if (item.status === "disponivel") {
+          card.onclick = () => {
+            if (selecionados.has(item.numero)) selecionados.delete(item.numero);
+            else selecionados.add(item.numero);
+            renderizarGrade();
+            atualizarBarraReserva();
+          };
+        }
+
+        grid.appendChild(card);
+      });
+    }
+
+    function atualizarBarraReserva() {
+      const barra = document.getElementById("barraReserva");
+      if (selecionados.size === 0) { barra.classList.add("hidden"); return; }
+      barra.classList.remove("hidden");
+      const lista = Array.from(selecionados).sort((a, b) => Number(a) - Number(b));
+      document.getElementById("barraLista").textContent = lista.join(", ");
+      document.getElementById("barraTotal").textContent = brl(lista.length * CONFIG_RIFA.precoCota);
+    }
+
+    document.querySelectorAll(".tab-status").forEach((b) => {
+      b.onclick = () => {
+        filtroStatus = b.dataset.status;
+        document.querySelectorAll(".tab-status").forEach((x) => {
+          x.className = "tab-status py-2 rounded-xl text-[11px] font-extrabold bg-zinc-900 text-zinc-300 border border-zinc-800";
+        });
+        b.className = "tab-status py-2 rounded-xl text-[11px] font-extrabold bg-white text-zinc-950";
+        renderizarGrade();
+      };
+    });
+
+    document.querySelectorAll(".tab-faixa").forEach((b) => {
+      b.onclick = () => {
+        filtroFaixa = b.dataset.faixa;
+        document.querySelectorAll(".tab-faixa").forEach((x) => {
+          x.className = "tab-faixa px-3.5 py-1.5 rounded-xl text-xs font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 shrink-0";
+        });
+        b.className = "tab-faixa px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-red-600 text-white shrink-0";
+        renderizarGrade();
+      };
+    });
+
+    document.getElementById("btnLimparSel").onclick = () => {
+      selecionados.clear();
+      renderizarGrade();
+      atualizarBarraReserva();
+    };
+
+    document.getElementById("btnAbrirReserva").onclick = () => {
+      const lista = Array.from(selecionados).sort((a, b) => Number(a) - Number(b));
+      document.getElementById("resResumoNums").textContent = lista.join(", ");
+      document.getElementById("resResumoValor").textContent = brl(lista.length * CONFIG_RIFA.precoCota);
+      document.getElementById("formReserva").classList.remove("hidden");
+      document.getElementById("etapaPixModal").classList.add("hidden");
+      document.getElementById("modalReserva").classList.remove("hidden");
+    };
+
+    document.getElementById("formReserva").onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnConfirmarReserva");
+      btn.disabled = true;
+      btn.textContent = "Reservando...";
+
+      const nome = document.getElementById("resNome").value.trim();
+      const whats = document.getElementById("resWhats").value.replace(/\D/g, "");
+      const lista = Array.from(selecionados).sort((a, b) => Number(a) - Number(b));
+      const valorTotal = lista.length * CONFIG_RIFA.precoCota;
+
+      try {
+        let pedidoId = "";
+        await runTransaction(db, async (tx) => {
+          const refs = lista.map((n) => doc(db, "numeros", n));
+          const docs = await Promise.all(refs.map((r) => tx.get(r)));
+          for (const d of docs) {
+            if (!d.exists() || d.data().status !== "disponivel") {
+              throw new Error(`O número ${d.id} acabou de ser escolhido por outra pessoa.`);
+            }
+          }
+          const pedRef = doc(collection(db, "pedidos"));
+          pedidoId = pedRef.id;
+          tx.set(pedRef, { nome, whatsapp: whats, numeros: lista, valorTotal, status: "pendente", criadoEm: serverTimestamp() });
+          refs.forEach((r) => tx.update(r, { status: "reservado", compradorNome: nome, pedidoId, atualizadoEm: serverTimestamp() }));
+        });
+
+        selecionados.clear();
+        document.getElementById("formReserva").classList.add("hidden");
+        document.getElementById("etapaPixModal").classList.remove("hidden");
+
+        ultimoCopiaColaModal = gerarPayloadPix({ valor: valorTotal, txid: `RIFA${pedidoId.slice(0, 12)}` });
+        desenharQRCode("qrPixModal", ultimoCopiaColaModal, 180);
+
+        document.getElementById("modalPixValorLabel").textContent = brl(valorTotal);
+        document.getElementById("modalChaveSimples").textContent = CONFIG_RIFA.chavePixExibicao;
+        document.getElementById("modalPixCopiaCola").textContent = ultimoCopiaColaModal;
+
+        const msg = encodeURIComponent(`Olá! Reservei os números [${lista.join(", ")}] (${brl(valorTotal)}) na Rifa Switch Animal Crossing no nome de ${nome}. Segue o comprovante do Pix!`);
+        document.getElementById("linkWhatsComprovante").href = `${whatsBase}?text=${msg}`;
+      } catch (err) {
+        alert(err.message || "Erro ao reservar.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Confirmar Reserva e Gerar QR Code Pix";
+      }
+    };
+
+    document.getElementById("btnCopiarPix").onclick = () => {
+      navigator.clipboard.writeText(CONFIG_RIFA.chavePixExibicao);
+      alert("Chave Pix copiada!");
+    };
+
+    document.getElementById("btnCopiarCopiaColaHome").onclick = () => {
+      navigator.clipboard.writeText(pixCopiaColaHome);
+      alert("Pix Copia e Cola copiado!");
+    };
+
+    document.getElementById("btnCopiarPixModal").onclick = () => {
+      navigator.clipboard.writeText(ultimoCopiaColaModal);
+      alert("Pix Copia e Cola com o valor total copiado!");
+    };
+
+    document.getElementById("btnAmpliarPoster").onclick = () => {
+      document.getElementById("imgPosterZoom").src = document.getElementById("imgPoster").src;
+      document.getElementById("modalPoster").classList.remove("hidden");
+    };
+
+    document.getElementById("btnPlanilha").onclick = () => {
+      const lista = agruparParticipantes();
+      const box = document.getElementById("conteudoPlanilha");
+      box.innerHTML = "";
+      if (lista.length === 0) {
+        box.innerHTML = '<p class="text-zinc-400">Nenhum participante registrado ainda.</p>';
+      } else {
+        lista.forEach(([nome, nums]) => {
+          const row = document.createElement("div");
+          row.className = "rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 flex justify-between gap-2";
+          const left = document.createElement("div");
+          const strong = document.createElement("strong");
+          strong.className = "text-white block";
+          strong.textContent = nome;
+          const small = document.createElement("span");
+          small.className = "text-zinc-400";
+          small.textContent = `Cotas: ${nums.join(", ")}`;
+          left.append(strong, small);
+          const right = document.createElement("span");
+          right.className = "px-2 py-1 self-start rounded bg-red-600/20 text-red-400 font-bold shrink-0";
+          right.textContent = `${nums.length}x`;
+          row.append(left, right);
+          box.appendChild(row);
+        });
+      }
+      document.getElementById("modalPlanilha").classList.remove("hidden");
+    };
+
+    document.getElementById("btnAreaAdmin").onclick = () => document.getElementById("modalAdmin").classList.remove("hidden");
+
+    document.getElementById("formLoginAdmin").onsubmit = async (e) => {
+      e.preventDefault();
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("adminEmail").value, document.getElementById("adminSenha").value);
+      } catch (err) {
+        alert("Erro no login: " + err.message);
+      }
+    };
+
+    document.getElementById("btnSairAdmin").onclick = () => signOut(auth);
+
+    let unsubPedidos = null;
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById("formLoginAdmin").classList.add("hidden");
+        document.getElementById("painelAdminLogado").classList.remove("hidden");
+        document.getElementById("adminLogadoEmail").textContent = `Logado: ${user.email}`;
+
+        unsubPedidos = onSnapshot(query(collection(db, "pedidos"), orderBy("criadoEm", "desc")), (snap) => {
+          const box = document.getElementById("listaPedidosAdmin");
+          box.innerHTML = "";
+          const pendentes = snap.docs.filter((d) => d.data().status === "pendente");
+          if (pendentes.length === 0) {
+            box.innerHTML = '<p class="text-zinc-500">Nenhuma reserva pendente.</p>';
+            return;
+          }
+          pendentes.forEach((d) => {
+            const p = d.data();
+            const item = document.createElement("div");
+            item.className = "rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 space-y-1.5";
+            const info = document.createElement("p");
+            info.className = "text-zinc-200";
+            info.textContent = `${p.nome} (${p.whatsapp}) • Cotas: ${p.numeros.join(", ")}`;
+            const btns = document.createElement("div");
+            btns.className = "flex gap-2";
+
+            const btnAprovar = document.createElement("button");
+            btnAprovar.className = "px-2.5 py-1 rounded bg-emerald-500 text-zinc-950 font-bold";
+            btnAprovar.textContent = "Aprovar (Vendido)";
+            btnAprovar.onclick = async () => {
+              const batch = writeBatch(db);
+              p.numeros.forEach((n) => batch.update(doc(db, "numeros", n), { status: "vendido", compradorNome: p.nome }));
+              batch.update(doc(db, "pedidos", d.id), { status: "aprovado" });
+              await batch.commit();
+            };
+
+            const btnCancelar = document.createElement("button");
+            btnCancelar.className = "px-2.5 py-1 rounded bg-red-600/30 text-red-300 font-bold";
+            btnCancelar.textContent = "Liberar";
+            btnCancelar.onclick = async () => {
+              const batch = writeBatch(db);
+              p.numeros.forEach((n) => batch.update(doc(db, "numeros", n), { status: "disponivel", compradorNome: "", pedidoId: "" }));
+              batch.update(doc(db, "pedidos", d.id), { status: "cancelado" });
+              await batch.commit();
+            };
+
+            btns.append(btnAprovar, btnCancelar);
+            item.append(info, btns);
+            box.appendChild(item);
+          });
+        });
+      } else {
+        document.getElementById("formLoginAdmin").classList.remove("hidden");
+        document.getElementById("painelAdminLogado").classList.add("hidden");
+        if (unsubPedidos) { unsubPedidos(); unsubPedidos = null; }
+      }
+    });
+
+    document.getElementById("btnGerarBanco").onclick = async () => {
+      if (!confirm(`Gerar números de ${CONFIG_RIFA.inicioNumero} até ${CONFIG_RIFA.fimNumero}?`)) return;
+      const batch = writeBatch(db);
+      for (let i = CONFIG_RIFA.inicioNumero; i <= CONFIG_RIFA.fimNumero; i++) {
+        const numStr = String(i).padStart(2, "0");
+        batch.set(doc(db, "numeros", numStr), { numero: numStr, status: "disponivel", compradorNome: "", pedidoId: "" });
+      }
+      await batch.commit();
+      alert("Números gerados com sucesso!");
+    };
+
+    document.getElementById("formEditarCota").onsubmit = async (e) => {
+      e.preventDefault();
+      const rawNum = document.getElementById("editNumero").value.trim();
+      const numStr = rawNum.length === 1 ? rawNum.padStart(2, "0") : rawNum;
+      const status = document.getElementById("editStatus").value;
+      const nome = status === "disponivel" ? "" : document.getElementById("editNome").value.trim();
+      try {
+        await updateDoc(doc(db, "numeros", numStr), { status, compradorNome: nome });
+        alert(`Cota ${numStr} atualizada!`);
+      } catch (err) {
+        alert("Erro: verifique se o número existe (ex: 00 a 100).");
+      }
+    };
+  </script>
+</body>
+</html>
